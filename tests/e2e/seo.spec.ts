@@ -102,7 +102,7 @@ test('WhatsApp links use the clinic number and the language-specific message', a
 
 test('clinical studies page links all 4 verified PubMed and DOI sources', async ({ page }) => {
   await page.goto('/he/clinical-studies/');
-  for (const pmid of ['24752608', '36756716', '34418288', '32484620']) {
+  for (const pmid of ['24752608', '36756716', '34418269', '32484620']) {
     await expect(page.locator(`a[href="https://pubmed.ncbi.nlm.nih.gov/${pmid}/"]`)).toHaveCount(1);
   }
   expect(await page.locator('a[href^="https://doi.org/10."]').count()).toBe(4);
@@ -136,7 +136,7 @@ test('sitemap lists indexable canonical URLs, robots.txt allows AI/search crawle
   expect(llms).toContain('https://laskin.co.il/he/areas/jerusalem-ramot-har-nof/');
   expect(llms).toContain('https://pubmed.ncbi.nlm.nih.gov/24752608/');
   expect(llms).toContain('https://pubmed.ncbi.nlm.nih.gov/36756716/');
-  expect(llms).toContain('https://pubmed.ncbi.nlm.nih.gov/34418288/');
+  expect(llms).toContain('https://pubmed.ncbi.nlm.nih.gov/34418269/');
   expect(llms).toContain('https://pubmed.ncbi.nlm.nih.gov/32484620/');
 });
 

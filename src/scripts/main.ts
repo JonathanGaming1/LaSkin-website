@@ -224,6 +224,7 @@ if (form) {
   };
   const showSent = () => { statusMsg.textContent = d.sent ?? ''; status.hidden = false; };
   if (isLocked()) { showSent(); lock(COOLDOWN_MS - (Date.now() - readSentAt())); }
+  else { submit.disabled = false; }
 
   const validName = () => name.value.trim().length >= 2;
   const validPhone = () => /^(\+972-?|0)\d{1,2}-?\d{3}-?\d{4}$/.test(phone.value.replace(/[\s().]/g, ''));

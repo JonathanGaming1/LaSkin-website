@@ -52,6 +52,7 @@ test.describe('lead form', () => {
     expect(opened[0]).toContain('972585700051');
     expect(decodeURIComponent(opened[0])).toContain('Test Person');
     expect(decodeURIComponent(opened[0])).toContain('050-1234567');
+    expect(page.url()).not.toContain('?');
     const status = page.locator('#lead-status');
     await expect(status).toBeVisible();
     await expect(status).toHaveAttribute('role', 'status');
@@ -63,5 +64,36 @@ test.describe('lead form', () => {
     await expect(page.getByLabel(/الاسم الكامل/)).toHaveAttribute('id', 'lead-name');
     await expect(page.getByLabel(/الهاتف/)).toHaveAttribute('id', 'lead-phone');
     await expect(page.locator('#lead-consent')).toBeVisible();
+  });
+
+  test('with JavaScript disabled, form never leaks PII into URL query parameters', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    const page = await context.newPage();
+    try {
+      await page.goto('/he/');
+      const form = page.locator('#lead-form');
+      await expect(form).not.toHaveAttribute('action', /.+/);
+      await expect(page.locator('#lead-name')).not.toHaveAttribute('name', /.+/);
+      await expect(page.locator('#lead-phone')).not.toHaveAttribute('name', /.+/);
+      await expect(page.locator('#lead-consent')).not.toHaveAttribute('name', /.+/);
+      await expect(page.locator('#lead-form button[type="submit"]')).toBeDisabled();
+      await expect(page.locator('.lead__noscript a[href^="https://wa.me/972585700051"]')).toBeVisible();
+
+      await page.fill('#lead-name', 'Test Person');
+      await page.fill('#lead-phone', '050-1234567');
+      await page.locator('#lead-consent').focus();
+      await page.keyboard.press('Space');
+      await expect(page.locator('#lead-consent')).toBeChecked();
+      await page.locator('#lead-phone').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(200);
+
+      const url = page.url();
+      expect(url).not.toContain('?');
+      expect(url).not.toContain('Test');
+      expect(url).not.toContain('050');
+    } finally {
+      await context.close();
+    }
   });
 });

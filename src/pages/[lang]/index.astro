@@ -71,8 +71,6 @@ const faqSchema = {
         <form
           id="lead-form"
           class="lead__form"
-          action="#lead"
-          method="get"
           novalidate
           aria-label={d.a11y.formName}
           data-err-name={d.lead.errName}
@@ -87,19 +85,19 @@ const faqSchema = {
           <div class="lead__row">
             <div class="field">
               <label for="lead-name">{d.lead.nameLabel} <span aria-hidden="true">*</span><span class="sr-only">({d.a11y.required})</span></label>
-              <input id="lead-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="lead-name-err" />
+              <input id="lead-name" type="text" autocomplete="name" required minlength="2" aria-describedby="lead-name-err" />
               <p id="lead-name-err" class="field__err" role="alert"></p>
             </div>
             <div class="field">
               <label for="lead-phone">{d.lead.phoneLabel} <span aria-hidden="true">*</span><span class="sr-only">({d.a11y.required})</span></label>
-              <input id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="lead-phone-hint lead-phone-err" />
+              <input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="lead-phone-hint lead-phone-err" />
               <p id="lead-phone-hint" class="field__hint">{d.lead.phoneHint}</p>
               <p id="lead-phone-err" class="field__err" role="alert"></p>
             </div>
           </div>
           <div class="lead__consent">
             <label class="consent" for="lead-consent">
-              <input id="lead-consent" name="consent" type="checkbox" required aria-describedby="lead-consent-err" />
+              <input id="lead-consent" type="checkbox" required aria-describedby="lead-consent-err" />
               <span>
                 {d.lead.consentPrefix}{' '}
                 <a href={privacyHref}>{d.lead.privacyLink}</a>{' '}
@@ -110,7 +108,7 @@ const faqSchema = {
             <p id="lead-consent-err" class="field__err" role="alert"></p>
           </div>
           <div class="lead__actions">
-            <button type="submit" class="btn btn--dark">{d.lead.submit}</button>
+            <button type="submit" class="btn btn--dark" disabled>{d.lead.submit}</button>
             <p class="lead__privacy">{d.lead.privacy} <a href={privacyHref}>{d.lead.privacyLink}</a></p>
           </div>
           <noscript><p class="lead__noscript">{d.lead.noscript} <a href={waPlain} target="_blank" rel="noopener noreferrer">{d.cta.short}</a></p></noscript>

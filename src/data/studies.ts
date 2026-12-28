@@ -31,7 +31,7 @@ export const STUDY_SOURCES: StudySource[] = [
     journal: 'Journal of Cosmetic Dermatology',
     year: '2022',
     doi: '10.1111/jocd.14371',
-    pmid: '34418288',
+    pmid: '34418269',
   },
   {
     authors: 'Lehavit A, Galili E, Lapidoth M, Levi A.',
