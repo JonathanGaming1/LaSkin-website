@@ -6,7 +6,7 @@
  *  - mobile menu (aria-expanded, Escape, focus management)
  *  - FAQ accordion (aria-expanded/aria-controls, arrow-key navigation)
  *  - screenshot strip prev/next
- *  - lead form: accessible validation, opens WhatsApp with the details, 20 s duplicate lock
+ *  - lead form: accessible validation, opens WhatsApp with the details, 5 min duplicate lock
  */
 
 type Payload = Record<string, string | number | boolean | undefined>;
@@ -16,6 +16,13 @@ const body = document.body;
 const LANG = body.dataset.lang ?? 'he';
 const ROUTE = body.dataset.route ?? 'home';
 const RTL = document.documentElement.dir === 'rtl';
+const LOCALITY_BY_ROUTE: Record<string, string> = {
+  locality: 'mevaseret-zion',
+  localityKiryat: 'kiryat-anavim-abu-ghosh',
+  localityMotza: 'motza-beit-zayit',
+  localityJerusalem: 'jerusalem-ramot-har-nof',
+};
+const LOCALITY_SLUG = LOCALITY_BY_ROUTE[ROUTE];
 
 /* ---------- Analytics abstraction (provider-neutral; nothing is sent anywhere by default) ---------- */
 function track(event: string, params: Payload = {}): void {
@@ -27,7 +34,7 @@ function track(event: string, params: Payload = {}): void {
   let referrer = '';
   try { referrer = document.referrer ? new URL(document.referrer).hostname : ''; } catch { /* ignore */ }
   track('page_view', {
-    locality: ROUTE === 'locality' ? 'mevaseret-zion' : undefined,
+    locality: LOCALITY_SLUG,
     referrer,
     utm_source: q.get('utm_source') ?? undefined,
     utm_medium: q.get('utm_medium') ?? undefined,
@@ -41,7 +48,7 @@ document.addEventListener('click', (e) => {
   const { track: event, placement, target, to } = el.dataset;
   if (!event) return;
   if (event === 'language_change') { if (to === LANG) return; track(event, { from: LANG, to }); return; }
-  track(event, { placement, target, locality_slug: ROUTE === 'locality' ? 'mevaseret-zion' : undefined });
+  track(event, { placement, target, locality_slug: LOCALITY_SLUG });
 });
 
 /* ---------- WhatsApp links: wa.me redirects through api.whatsapp.com, which some desktop networks block ---------- */
@@ -113,8 +120,13 @@ if (!isMobile) {
     save();
     track('a11y_menu', { option: el.dataset.a11yToggle ?? (el.dataset.a11ySize ? 'text_size' : 'reset') });
   });
+  const a11yContainer = btn.closest('.a11y');
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
   document.addEventListener('click', (e) => { if (isOpen() && !(e.target as Element).closest('.a11y')) setOpen(false); });
+  a11yContainer?.addEventListener('focusout', (e) => {
+    const next = (e as FocusEvent).relatedTarget as Node | null;
+    if (isOpen() && next && !a11yContainer.contains(next)) setOpen(false);
+  });
 })();
 
 /* ---------- Mobile menu ---------- */
@@ -136,9 +148,14 @@ if (burger && menu) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setOpen(false); burger.focus(); }
   });
+  const headerEl = burger.closest('.header');
   document.addEventListener('click', (e) => {
     if (burger.getAttribute('aria-expanded') !== 'true') return;
     if (!(e.target as Element).closest('.header')) setOpen(false);
+  });
+  headerEl?.addEventListener('focusout', (e) => {
+    const next = (e as FocusEvent).relatedTarget as Node | null;
+    if (burger.getAttribute('aria-expanded') === 'true' && next && !headerEl.contains(next)) setOpen(false);
   });
 }
 
@@ -170,8 +187,9 @@ faqButtons.forEach((btn, i) => {
 const trackEl = document.getElementById('wa-strip');
 if (trackEl) {
   const step = 260;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scroll = (dir: 1 | -1) => trackEl.scrollBy({ left: (RTL ? -dir : dir) * step, behavior: reduce ? 'auto' : 'smooth' });
+  const shouldReduceMotion = () =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+  const scroll = (dir: 1 | -1) => trackEl.scrollBy({ left: (RTL ? -dir : dir) * step, behavior: shouldReduceMotion() ? 'auto' : 'smooth' });
   document.querySelector('[data-strip-prev]')?.addEventListener('click', () => scroll(-1));
   document.querySelector('[data-strip-next]')?.addEventListener('click', () => scroll(1));
 }
@@ -181,8 +199,10 @@ const form = document.getElementById('lead-form') as HTMLFormElement | null;
 if (form) {
   const name = form.querySelector<HTMLInputElement>('#lead-name')!;
   const phone = form.querySelector<HTMLInputElement>('#lead-phone')!;
+  const consent = form.querySelector<HTMLInputElement>('#lead-consent');
   const nameErr = document.getElementById('lead-name-err')!;
   const phoneErr = document.getElementById('lead-phone-err')!;
+  const consentErr = document.getElementById('lead-consent-err');
   const status = document.getElementById('lead-status')!;
   const statusMsg = status.querySelector<HTMLElement>('[data-msg]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
@@ -207,24 +227,28 @@ if (form) {
 
   const validName = () => name.value.trim().length >= 2;
   const validPhone = () => /^(\+972-?|0)\d{1,2}-?\d{3}-?\d{4}$/.test(phone.value.replace(/[\s().]/g, ''));
-  const setError = (input: HTMLInputElement, errEl: HTMLElement, ok: boolean, msg: string) => {
+  const validConsent = () => !consent || consent.checked;
+  const setError = (input: HTMLInputElement, errEl: HTMLElement | null, ok: boolean, msg: string) => {
     input.setAttribute('aria-invalid', String(!ok));
-    errEl.textContent = ok ? '' : msg;
+    if (errEl) errEl.textContent = ok ? '' : msg;
   };
 
   name.addEventListener('input', () => { if (name.getAttribute('aria-invalid') === 'true' && validName()) setError(name, nameErr, true, ''); });
   phone.addEventListener('input', () => { if (phone.getAttribute('aria-invalid') === 'true' && validPhone()) setError(phone, phoneErr, true, ''); });
+  consent?.addEventListener('change', () => { if (consent.getAttribute('aria-invalid') === 'true' && validConsent()) setError(consent, consentErr, true, ''); });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (isLocked()) return;
     const nameOk = validName();
     const phoneOk = validPhone();
+    const consentOk = validConsent();
     setError(name, nameErr, nameOk, d.errName ?? '');
     setError(phone, phoneErr, phoneOk, d.errPhone ?? '');
-    if (!nameOk || !phoneOk) {
+    if (consent) setError(consent, consentErr, consentOk, d.errConsent ?? '');
+    if (!nameOk || !phoneOk || !consentOk) {
       track('form_submit', { status: 'validation_error' });
-      (nameOk ? phone : name).focus();
+      (!nameOk ? name : !phoneOk ? phone : consent!).focus();
       return;
     }
     const text = (d.waTemplate ?? '').replace('{name}', name.value.trim()).replace('{phone}', phone.value.trim());
@@ -232,7 +256,7 @@ if (form) {
       ? `https://wa.me/${d.waNumber}?text=${encodeURIComponent(text)}`
       : `https://web.whatsapp.com/send?phone=${d.waNumber}&text=${encodeURIComponent(text)}`;
     track('form_submit', { status: 'opened_whatsapp' });
-    window.open(url, '_blank', 'noopener');
+    window.open(url, '_blank', 'noopener,noreferrer');
     try { sessionStorage.setItem(KEY, String(Date.now())); } catch { /* storage unavailable: in-memory lock only */ }
     showSent();
     status.focus();

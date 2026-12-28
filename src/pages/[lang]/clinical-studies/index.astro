@@ -4,8 +4,8 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import WaButton from '../../../components/WaButton.astro';
 import Icons from '../../../components/Icons.astro';
 import { LANGS, t, type Lang } from '../../../i18n';
-import { absoluteUrl } from '../../../lib/routes';
-import { STUDY_SOURCES, doiUrl } from '../../../data/studies';
+import { absoluteUrl, href } from '../../../lib/routes';
+import { STUDY_SOURCES, doiUrl, pubmedUrl } from '../../../data/studies';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -20,8 +20,17 @@ const breadcrumb = {
     { '@type': 'ListItem', position: 2, name: d.studies.crumb, item: absoluteUrl(lang, 'studies') },
   ],
 };
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: d.studies.qa.map((s) => ({
+    '@type': 'Question',
+    name: s.q,
+    acceptedAnswer: { '@type': 'Answer', text: s.a },
+  })),
+};
 ---
-<Base lang={lang} route="studies" title={d.meta.studies.title} description={d.meta.studies.desc} jsonLd={[breadcrumb]}>
+<Base lang={lang} route="studies" title={d.meta.studies.title} description={d.meta.studies.desc} jsonLd={[breadcrumb, faqSchema]}>
   <div class="page">
     <Breadcrumb lang={lang} items={[{ label: d.studies.crumb }]} class="page__inner" />
     <section class="page__inner container page-hero">
@@ -65,13 +74,19 @@ const breadcrumb = {
             <p class="source__title">{r.title}</p>
             <div class="source__meta">
               <span>{r.journal} · {r.year}</span>
+              <span>PMID: {r.pmid}</span>
               <span>DOI: {r.doi}</span>
-              <a class="link-underline" href={doiUrl(r.doi)} target="_blank" rel="noopener" lang={lang} dir={d.dir}>{d.studies.sourceLink} <Icons name="arrow" class="arrow" size={14} /></a>
+              <a class="link-underline" href={pubmedUrl(r.pmid)} target="_blank" rel="noopener noreferrer" lang={lang} dir={d.dir}>{d.studies.pubmedLink} <Icons name="arrow" class="arrow" size={14} /></a>
+              <a class="link-underline" href={doiUrl(r.doi)} target="_blank" rel="noopener noreferrer" lang={lang} dir={d.dir}>{d.studies.sourceLink} <Icons name="arrow" class="arrow" size={14} /></a>
             </div>
           </li>
         ))}
       </ul>
       <p class="note">{d.studies.note}</p>
+      <div class="studies-links">
+        <a class="link-underline" href={`${href(lang, 'home')}#faq`}>{d.studies.faqLink} <Icons name="arrow" class="arrow" size={16} /></a>
+        <a class="link-underline" href={href(lang, 'locality')}>{d.studies.localityLink} <Icons name="arrow" class="arrow" size={16} /></a>
+      </div>
     </section>
   </div>
 </Base>

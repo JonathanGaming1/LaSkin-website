@@ -13,11 +13,11 @@ const wa = whatsappUrl(WA_MESSAGE[lang]);
   <a class="sticky-bar__call" href={`tel:${SITE.phoneE164}`} aria-label={dict.a11y.call} data-track="phone_click" data-placement="sticky_mobile">
     <Icons name="phone" size={22} />
   </a>
-  <a class="btn btn--wa sticky-bar__wa" href={wa} target="_blank" rel="noopener" data-wa data-track="whatsapp_click" data-placement="sticky_mobile">
+  <a class="btn btn--wa sticky-bar__wa" href={wa} target="_blank" rel="noopener noreferrer" data-wa data-track="whatsapp_click" data-placement="sticky_mobile">
     <Icons name="wa" size={20} /><span>{dict.cta.primary}</span>
   </a>
 </div>
-<a class="float-wa" href={wa} target="_blank" rel="noopener" aria-label={dict.a11y.whatsapp} data-wa data-track="whatsapp_click" data-placement="floating">
+<a class="float-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label={dict.a11y.whatsapp} data-wa data-track="whatsapp_click" data-placement="floating">
   <Icons name="wa" size={26} />
 </a>
 </aside>

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import WaButton from '../../components/WaButton.astro';
 import Icons from '../../components/Icons.astro';
 import { LANGS, t, type Lang } from '../../i18n';
-import { href } from '../../lib/routes';
+import { href, LOCALITY_SLUG_TO_ROUTE } from '../../lib/routes';
 import { SITE, FORM_MESSAGE, WA_MESSAGE, whatsappUrl, googleMapsUrl, wazeUrl } from '../../data/site';
 import { LOCALITIES, FEATURED, localityName } from '../../data/localities';
 import { WA_SHOTS } from '../../data/waShots';
@@ -26,11 +26,20 @@ const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const featured = LOCALITIES.filter((l) => FEATURED.includes(l.en)).sort((a, b) => FEATURED.indexOf(a.en) - FEATURED.indexOf(b.en));
 const areasHref = href(lang, 'areas');
-const localityHref = href(lang, 'locality');
 const privacyHref = href(lang, 'privacy');
+const termsHref = href(lang, 'terms');
 const waPlain = whatsappUrl(WA_MESSAGE[lang]);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: d.faq.items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
-<Base lang={lang} route="home" title={d.meta.home.title} description={d.meta.home.desc}>
+<Base lang={lang} route="home" title={d.meta.home.title} description={d.meta.home.desc} jsonLd={[faqSchema]}>
   <!-- Hero -->
   <section id="hero" class="hero">
     <Picture src={heroImg} widths={[480, 765]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpg" alt={d.alt.hero} loading="eager" fetchpriority="high" decoding="async" class="hero__img" pictureAttributes={{ class: 'hero__pic' }} />
@@ -68,6 +77,7 @@ const waPlain = whatsappUrl(WA_MESSAGE[lang]);
           aria-label={d.a11y.formName}
           data-err-name={d.lead.errName}
           data-err-phone={d.lead.errPhone}
+          data-err-consent={d.lead.errConsent}
           data-sent={d.lead.sent}
           data-locked={d.lead.submitLocked}
           data-submit={d.lead.submit}
@@ -87,11 +97,23 @@ const waPlain = whatsappUrl(WA_MESSAGE[lang]);
               <p id="lead-phone-err" class="field__err" role="alert"></p>
             </div>
           </div>
+          <div class="lead__consent">
+            <label class="consent" for="lead-consent">
+              <input id="lead-consent" name="consent" type="checkbox" required aria-describedby="lead-consent-err" />
+              <span>
+                {d.lead.consentPrefix}{' '}
+                <a href={privacyHref}>{d.lead.privacyLink}</a>{' '}
+                {d.lead.consentAnd}{' '}
+                <a href={termsHref}>{d.lead.termsLink}</a>.
+              </span>
+            </label>
+            <p id="lead-consent-err" class="field__err" role="alert"></p>
+          </div>
           <div class="lead__actions">
             <button type="submit" class="btn btn--dark">{d.lead.submit}</button>
             <p class="lead__privacy">{d.lead.privacy} <a href={privacyHref}>{d.lead.privacyLink}</a></p>
           </div>
-          <noscript><p class="lead__noscript">{d.lead.noscript} <a href={waPlain} target="_blank" rel="noopener">{d.cta.short}</a></p></noscript>
+          <noscript><p class="lead__noscript">{d.lead.noscript} <a href={waPlain} target="_blank" rel="noopener noreferrer">{d.cta.short}</a></p></noscript>
         </form>
       </div>
     </div>
@@ -102,9 +124,12 @@ const waPlain = whatsappUrl(WA_MESSAGE[lang]);
     <div class="container areas-strip__inner">
       <h2 id="areas-h" class="areas-strip__h">{d.areas.h}</h2>
       <ul class="chips">
-        {featured.map((l) => (
-          <li><a class={`chip${l.page ? ' chip--primary' : ''}`} href={l.page ? localityHref : areasHref}>{localityName(l, lang)}</a></li>
-        ))}
+        {featured.map((l) => {
+          const routeKey = l.page ? LOCALITY_SLUG_TO_ROUTE[l.page] : undefined;
+          return (
+            <li><a class={`chip${routeKey ? ' chip--primary' : ''}`} href={routeKey ? href(lang, routeKey) : areasHref}>{localityName(l, lang)}</a></li>
+          );
+        })}
       </ul>
       <a class="link-underline" href={areasHref}>{d.areas.all} <Icons name="arrow" class="arrow" size={16} /></a>
     </div>
@@ -226,7 +251,7 @@ const waPlain = whatsappUrl(WA_MESSAGE[lang]);
   </section>
 
   <!-- Care -->
-  <section id="care" class="care">
+  <section id="care" class="care" aria-label={d.a11y.careSection}>
     <div class="container care__grid">
       <div class="card care__card">
         <p class="eyebrow">{d.care.beforeK}</p>
@@ -286,7 +311,7 @@ const waPlain = whatsappUrl(WA_MESSAGE[lang]);
           </div>
           <div>
             <p class="contact__k">{d.contact.instaK}</p>
-            <a class="contact__ig" href={SITE.instagram} target="_blank" rel="noopener" data-track="instagram_click" data-placement="contact_card">
+            <a class="contact__ig" href={SITE.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-placement="contact_card">
               <Icons name="instagram" size={22} /><span>{d.contact.instaCta}</span><span class="num contact__ig-handle">{SITE.instagramHandle}</span>
             </a>
           </div>
@@ -305,8 +330,8 @@ const waPlain = whatsappUrl(WA_MESSAGE[lang]);
           <h3 class="map-card__h">{d.contact.mapH}</h3>
           <p class="map-card__p">{d.contact.mapP}</p>
           <div class="map-card__links">
-            <a class="btn btn--dark btn--sm" href={googleMapsUrl} target="_blank" rel="noopener">{d.contact.mapGoogle}</a>
-            <a class="btn btn--dark btn--sm" href={wazeUrl} target="_blank" rel="noopener">{d.contact.mapWaze}</a>
+            <a class="btn btn--dark btn--sm" href={googleMapsUrl} target="_blank" rel="noopener noreferrer">{d.contact.mapGoogle}</a>
+            <a class="btn btn--dark btn--sm" href={wazeUrl} target="_blank" rel="noopener noreferrer">{d.contact.mapWaze}</a>
           </div>
         </div>
         <Picture src={entranceImg} widths={[480, 946]} sizes="(min-width: 56.25rem) 55vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" alt={d.alt.entrance} loading="lazy" decoding="async" class="contact__img" />

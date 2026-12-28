@@ -1,4 +1,15 @@
-# Permanent redirects for hosts that support this file (Cloudflare Pages / Netlify).
+# Permanent redirects for Cloudflare Pages / Netlify.
 # On GitHub Pages the root page carries an equivalent <meta http-equiv="refresh"> redirect.
-/            /he/   301
-/index.html  /he/   301
+/            /he/          301
+/index.html  /he/          301
+
+# Legacy URLs from the previous site (surfaced by Why Won't AI / Web Archive audit)
+/kranot-2    /he/          301
+/kranot-2/   /he/          301
+/kranot-2/*  /he/          301
+/map         /he/#contact  301
+/map/        /he/#contact  301
+/map/*       /he/#contact  301
+/secrets     /he/          301
+/secrets/    /he/          301
+/secrets/*   /he/          301

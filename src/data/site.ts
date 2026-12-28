@@ -1,7 +1,7 @@
 /** Confirmed business facts (source: owner specification). Nothing here is inferred. */
 export const SITE = {
   name: 'La Skin',
-  legalName: 'La Skin — Aesthetic Medical Clinic',
+  legalName: 'La Skin — Aesthetic & Laser Clinic',
   phoneDisplay: '058-570-0051',
   phoneE164: '+972585700051',
   whatsappNumber: '972585700051',
@@ -18,6 +18,7 @@ export const SITE = {
   mapsQuery: 'מבוא החורש 10, הר אדר',
   productionOrigin: 'https://laskin.co.il',
   launchDate: '2026-09-26',
+  updatedDate: '2026-12-28',
 } as const;
 
 export const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery)}`;

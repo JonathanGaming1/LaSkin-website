@@ -21,7 +21,6 @@ const wa = whatsappUrl(WA_MESSAGE[lang]);
 const langLabel: Record<Lang, string> = { he: 'HE', ar: 'AR', en: 'EN' };
 ---
 <header class="header">
-  <a class="skip" href="#main">{dict.skip}</a>
   <div class="container header__bar">
     <a class="brand" href={home} aria-label="La Skin">
       <Image src={logo} alt="" width={92} height={92} class="brand__mark" loading="eager" />
@@ -45,10 +44,10 @@ const langLabel: Record<Lang, string> = { he: 'HE', ar: 'AR', en: 'EN' };
           >{langLabel[code]}</a>
         ))}
       </nav>
-      <a class="header__ig" href={SITE.instagram} target="_blank" rel="noopener" aria-label={dict.footer.instagram} data-track="instagram_click" data-placement="header">
+      <a class="header__ig" href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label={dict.footer.instagram} data-track="instagram_click" data-placement="header">
         <Icons name="instagram" size={22} />
       </a>
-      <a class="btn btn--wa btn--sm header__cta" href={wa} target="_blank" rel="noopener" data-wa data-track="whatsapp_click" data-placement="header">
+      <a class="btn btn--wa btn--sm header__cta" href={wa} target="_blank" rel="noopener noreferrer" data-wa data-track="whatsapp_click" data-placement="header">
         <Icons name="wa" size={17} /><span>{dict.cta.short}</span>
       </a>
       <button type="button" class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label={dict.a11y.menuOpen} data-label-open={dict.a11y.menuOpen} data-label-close={dict.a11y.menuClose}>
@@ -58,7 +57,7 @@ const langLabel: Record<Lang, string> = { he: 'HE', ar: 'AR', en: 'EN' };
   </div>
   <nav id="mobile-menu" class="mobile-menu" aria-label={dict.a11y.primaryNav} hidden>
     {items.map((it) => <a href={it.href} data-track="nav_cta" data-target={it.track}>{it.label}</a>)}
-    <a class="mobile-menu__ig" href={SITE.instagram} target="_blank" rel="noopener" data-track="instagram_click" data-placement="mobile_menu">
+    <a class="mobile-menu__ig" href={SITE.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-placement="mobile_menu">
       <Icons name="instagram" size={20} /><span>{dict.contact.instaCta}</span>
     </a>
   </nav>

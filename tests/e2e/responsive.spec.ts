@@ -2,7 +2,18 @@ import { test, expect } from '@playwright/test';
 
 const WIDTHS = [360, 390, 768, 1024, 1440];
 const LANGS = ['he', 'ar', 'en'] as const;
-const ROUTES = ['', 'clinical-studies/', 'areas/', 'areas/mevaseret-zion/', 'privacy/', 'accessibility/'];
+const ROUTES = [
+  '',
+  'clinical-studies/',
+  'areas/',
+  'areas/mevaseret-zion/',
+  'areas/kiryat-anavim-abu-ghosh/',
+  'areas/motza-beit-zayit/',
+  'areas/jerusalem-ramot-har-nof/',
+  'privacy/',
+  'terms/',
+  'accessibility/',
+];
 
 for (const width of WIDTHS) {
   for (const lang of LANGS) {
@@ -48,7 +59,7 @@ test('touch targets of interactive controls are at least 44x44 CSS px on mobile'
     document.querySelectorAll<HTMLElement>('a, button, input').forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width < 2 || r.height < 2) return; // hidden (incl. the visually-hidden skip link)
-      if (el.closest('.crumbs, .footer__bottom, .lead__privacy')) return; // inline text links (exempt per WCAG 2.5.8 inline exception)
+      if (el.tagName === 'A' && el.closest('.crumbs, .footer__bottom, .lead__privacy, .lead__consent')) return; // inline text links (exempt per WCAG 2.5.8 inline exception)
       if (r.height < 44 && r.width < 44) out.push(`${el.tagName} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
     });
     return out;

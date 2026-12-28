@@ -2,9 +2,13 @@ import { test, expect } from '@playwright/test';
 
 test.describe('lead form', () => {
   test.beforeEach(async ({ page }) => {
-    // Capture window.open instead of opening WhatsApp.
+    // Capture window.open instead of opening WhatsApp, and track any CSP violations.
     await page.addInitScript(() => {
-      (window as unknown as { __opened: string[] }).__opened = [];
+      (window as unknown as { __opened: string[]; __csp: string[] }).__opened = [];
+      (window as unknown as { __opened: string[]; __csp: string[] }).__csp = [];
+      window.addEventListener('securitypolicyviolation', (e) => {
+        (window as unknown as { __csp: string[] }).__csp.push(`${e.violatedDirective}:${e.blockedURI}`);
+      });
       window.open = ((url: string) => { (window as unknown as { __opened: string[] }).__opened.push(String(url)); return null; }) as typeof window.open;
     });
   });
@@ -14,13 +18,16 @@ test.describe('lead form', () => {
     await page.locator('#lead-form button[type="submit"]').click();
     await expect(page.locator('#lead-name')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#lead-phone')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#lead-consent')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#lead-name-err')).not.toBeEmpty();
     await expect(page.locator('#lead-phone-err')).not.toBeEmpty();
+    await expect(page.locator('#lead-consent-err')).not.toBeEmpty();
     await expect(page.locator('#lead-name')).toBeFocused();
     await expect(page.locator('#lead-name')).toHaveAttribute('aria-describedby', 'lead-name-err');
+    await expect(page.locator('#lead-consent')).toHaveAttribute('aria-describedby', 'lead-consent-err');
   });
 
-  test('invalid phone is rejected, valid details open WhatsApp and lock the button', async ({ page }) => {
+  test('invalid phone or missing consent is rejected; valid details with consent open WhatsApp without CSP errors', async ({ page }) => {
     await page.goto('/en/');
     await page.fill('#lead-name', 'Test Person');
     await page.fill('#lead-phone', '12345');
@@ -31,7 +38,16 @@ test.describe('lead form', () => {
     await page.fill('#lead-phone', '050-1234567');
     await page.locator('#lead-form button[type="submit"]').click();
     await expect(page.locator('#lead-phone')).toHaveAttribute('aria-invalid', 'false');
+    await expect(page.locator('#lead-consent')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#lead-consent')).toBeFocused();
+
+    await page.check('#lead-consent');
+    await expect(page.locator('#lead-consent')).toHaveAttribute('aria-invalid', 'false');
+    await page.locator('#lead-form button[type="submit"]').click();
+
     const opened = await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened);
+    const csp = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
+    expect(csp).toEqual([]);
     expect(opened).toHaveLength(1);
     expect(opened[0]).toContain('972585700051');
     expect(decodeURIComponent(opened[0])).toContain('Test Person');
@@ -46,5 +62,6 @@ test.describe('lead form', () => {
     await page.goto('/ar/');
     await expect(page.getByLabel(/الاسم الكامل/)).toHaveAttribute('id', 'lead-name');
     await expect(page.getByLabel(/الهاتف/)).toHaveAttribute('id', 'lead-phone');
+    await expect(page.locator('#lead-consent')).toBeVisible();
   });
 });
