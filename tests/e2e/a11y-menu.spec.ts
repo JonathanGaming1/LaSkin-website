@@ -41,7 +41,7 @@ test.describe('built-in accessibility menu', () => {
     for (const width of [360, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       for (const lang of ['he', 'ar', 'en']) {
-        for (const route of ['', 'areas/', 'clinical-studies/']) {
+        for (const route of ['', 'areas/', 'areas/kiryat-anavim-abu-ghosh/', 'clinical-studies/']) {
           await page.goto(`/${lang}/${route}`);
           await page.evaluate(() => document.documentElement.classList.add('a11y-fs-3', 'a11y-font', 'a11y-links'));
           expect(await overflow(page), `/${lang}/${route} at ${width}px`).toBeLessThanOrEqual(0);

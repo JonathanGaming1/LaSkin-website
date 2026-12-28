@@ -1,0 +1,88 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import WaButton from './WaButton.astro';
+import Icons from './Icons.astro';
+import { t, type Lang } from '../i18n';
+import { absoluteUrl, href, type LocalityRouteKey } from '../lib/routes';
+import entranceImg from '../assets/img/entrance.png';
+
+interface Props {
+  lang: Lang;
+  route: LocalityRouteKey;
+}
+const { lang, route } = Astro.props;
+const d = t(lang);
+const loc = d.localities[route];
+const meta = d.meta[route];
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: d.crumb.home, item: absoluteUrl(lang, 'home') },
+    { '@type': 'ListItem', position: 2, name: d.areas.crumb, item: absoluteUrl(lang, 'areas') },
+    { '@type': 'ListItem', position: 3, name: loc.name, item: absoluteUrl(lang, route) },
+  ],
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: loc.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base lang={lang} route={route} title={meta.title} description={meta.desc} jsonLd={[breadcrumb, faqSchema]}>
+  <div class="page">
+    <Breadcrumb lang={lang} items={[{ label: d.areas.crumb, href: href(lang, 'areas') }, { label: loc.shortName }]} class="page__inner" />
+    <section class="page__inner container loc-hero">
+      <p class="eyebrow">{loc.eyebrow}</p>
+      <h1 class="page-title">{loc.h}</h1>
+      <p class="page-intro page-intro--space">{loc.intro}</p>
+      <WaButton lang={lang} placement="locality_page" label={loc.cta} extra={loc.waExtra} />
+    </section>
+
+    <section class="loc-stats" aria-label={loc.directionsH}>
+      <div class="page__inner container">
+        <ul class="loc-stats__grid">
+          {loc.stats.map((s) => (
+            <li class="card stat">
+              <p class="stat__k">{s.k}</p>
+              <p class="stat__v">{s.v}</p>
+              <p class="stat__note">{s.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="loc-body">
+      <div class="page__inner container loc-body__grid">
+        <div>
+          <h2 class="page-h2">{loc.directionsH}</h2>
+          <p class="loc-body__p">{loc.directionsP}</p>
+          <div class="loc-links">
+            <a class="link-underline" href={href(lang, 'studies')}>{loc.studiesLink} <Icons name="arrow" class="arrow" size={16} /></a>
+            <a class="link-underline" href={href(lang, 'home')}>{loc.homeLink} <Icons name="arrow" class="arrow" size={16} /></a>
+          </div>
+          <Picture src={entranceImg} widths={[480, 946]} sizes="(min-width: 56.25rem) 30rem, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" alt={d.alt.entrance} loading="lazy" decoding="async" class="loc-body__img" />
+        </div>
+        <div>
+          <h2 class="page-h2">{loc.faqH}</h2>
+          <div class="loc-faq">
+            {loc.faq.map((f) => (
+              <div class="loc-faq__item">
+                <h3 class="loc-faq__q">{f.q}</h3>
+                <p class="loc-faq__a">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

@@ -2,7 +2,18 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const LANGS = ['he', 'ar', 'en'] as const;
-const ROUTES = ['', 'clinical-studies/', 'areas/', 'areas/mevaseret-zion/', 'privacy/', 'accessibility/'] as const;
+const ROUTES = [
+  '',
+  'clinical-studies/',
+  'areas/',
+  'areas/mevaseret-zion/',
+  'areas/kiryat-anavim-abu-ghosh/',
+  'areas/motza-beit-zayit/',
+  'areas/jerusalem-ramot-har-nof/',
+  'privacy/',
+  'terms/',
+  'accessibility/',
+] as const;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 for (const lang of LANGS) {

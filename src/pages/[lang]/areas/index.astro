@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { LANGS, t, type Lang } from '../../../i18n';
-import { href } from '../../../lib/routes';
+import { href, LOCALITY_ROUTES, LOCALITY_SLUG_TO_ROUTE } from '../../../lib/routes';
 import { LOCALITIES, localityName } from '../../../data/localities';
 
 export function getStaticPaths() {
@@ -17,10 +17,19 @@ const d = t(lang);
     <section class="page__inner page__inner--wide container page-hero areas-index">
       <h1 class="page-title">{d.areas.indexH}</h1>
       <p class="page-intro">{d.areas.indexP}</p>
+      <div class="areas-guides">
+        <h2 class="page-h2">{d.areas.guidesH}</h2>
+        <ul class="chips chips--index chips--guides">
+          {LOCALITY_ROUTES.map((r) => (
+            <li><a class="chip chip--primary" href={href(lang, r)}>{d.localities[r].name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <h2 class="page-h2 areas-list__h">{d.areas.allListH}</h2>
       <ul class="chips chips--index">
         {LOCALITIES.map((l) =>
-          l.page ? (
-            <li><a class="chip chip--primary" href={href(lang, 'locality')}>{localityName(l, lang)}<span class="sr-only"> — {d.areas.onlyPage}</span></a></li>
+          l.page && LOCALITY_SLUG_TO_ROUTE[l.page] ? (
+            <li><a class="chip chip--primary" href={href(lang, LOCALITY_SLUG_TO_ROUTE[l.page])}>{localityName(l, lang)}<span class="sr-only"> — {d.areas.onlyPage}</span></a></li>
           ) : (
             <li class="chip chip--static">{localityName(l, lang)}</li>
           ),

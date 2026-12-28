@@ -1,6 +1,32 @@
 import { LANGS, DEFAULT_LANG, type Lang } from '../i18n';
+import type { LocalityKey } from '../i18n/types';
 
-export type RouteKey = 'home' | 'studies' | 'areas' | 'locality' | 'privacy' | 'accessibility';
+export type LocalityRouteKey = LocalityKey;
+export type RouteKey = 'home' | 'studies' | 'areas' | LocalityRouteKey | 'privacy' | 'accessibility' | 'terms';
+
+/** Dedicated indexable locality guide routes in display order. */
+export const LOCALITY_ROUTES: LocalityRouteKey[] = [
+  'locality',
+  'localityKiryat',
+  'localityMotza',
+  'localityJerusalem',
+];
+
+export const ROUTE_TO_LOCALITY_SLUG: Record<LocalityRouteKey, string> = {
+  locality: 'mevaseret-zion',
+  localityKiryat: 'kiryat-anavim-abu-ghosh',
+  localityMotza: 'motza-beit-zayit',
+  localityJerusalem: 'jerusalem-ramot-har-nof',
+};
+
+export const LOCALITY_SLUG_TO_ROUTE: Record<string, LocalityRouteKey> = {
+  'mevaseret-zion': 'locality',
+  'kiryat-anavim-abu-ghosh': 'localityKiryat',
+  'motza-beit-zayit': 'localityMotza',
+  'jerusalem-ramot-har-nof': 'localityJerusalem',
+};
+
+export const isLocalityRoute = (route: RouteKey): route is LocalityRouteKey => route in ROUTE_TO_LOCALITY_SLUG;
 
 /** Path of each route below the language prefix (always with a trailing slash). */
 export const ROUTE_PATH: Record<RouteKey, string> = {
@@ -8,13 +34,26 @@ export const ROUTE_PATH: Record<RouteKey, string> = {
   studies: 'clinical-studies/',
   areas: 'areas/',
   locality: 'areas/mevaseret-zion/',
+  localityKiryat: 'areas/kiryat-anavim-abu-ghosh/',
+  localityMotza: 'areas/motza-beit-zayit/',
+  localityJerusalem: 'areas/jerusalem-ramot-har-nof/',
   privacy: 'privacy/',
   accessibility: 'accessibility/',
+  terms: 'terms/',
 };
 
 /** Indexing policy. The areas index is a plain list without unique local content, so it stays noindex. */
 export const INDEXABLE: Record<RouteKey, boolean> = {
-  home: true, studies: true, areas: false, locality: true, privacy: true, accessibility: true,
+  home: true,
+  studies: true,
+  areas: false,
+  locality: true,
+  localityKiryat: true,
+  localityMotza: true,
+  localityJerusalem: true,
+  privacy: true,
+  accessibility: true,
+  terms: true,
 };
 
 export const IS_PREVIEW = import.meta.env.DEPLOY_TARGET === 'preview';

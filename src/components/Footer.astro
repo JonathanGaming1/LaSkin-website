@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { t, type Lang } from '../i18n';
-import { href, type RouteKey } from '../lib/routes';
+import { href, LOCALITY_ROUTES, type RouteKey } from '../lib/routes';
 import { SITE } from '../data/site';
 import Icons from './Icons.astro';
 import logo from '../assets/img/logo-mark.png';
@@ -20,8 +20,8 @@ const year = new Date().getFullYear();
         <Image src={logo} alt={dict.alt.logo} width={112} height={112} class="footer__mark" loading="lazy" />
         <p class="footer__tagline">{dict.footer.tagline}</p>
         <div class="footer__socials">
-          <a class="footer__social footer__social--ig" href={SITE.instagram} target="_blank" rel="noopener" data-track="instagram_click" data-placement="footer"><Icons name="instagram" size={18} />Instagram<span class="sr-only"> — {dict.footer.instagram}</span></a>
-          <a class="footer__social" href={SITE.facebook} target="_blank" rel="noopener">Facebook<span class="sr-only"> — {dict.footer.facebook}</span></a>
+          <a class="footer__social footer__social--ig" href={SITE.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-placement="footer"><Icons name="instagram" size={18} />Instagram<span class="sr-only"> — {dict.footer.instagram}</span></a>
+          <a class="footer__social" href={SITE.facebook} target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> — {dict.footer.facebook}</span></a>
         </div>
       </div>
       <nav class="footer__nav" aria-label={dict.a11y.footerNav}>
@@ -34,11 +34,18 @@ const year = new Date().getFullYear();
       <nav class="footer__nav" aria-label={dict.a11y.infoNav}>
         <p class="footer__k">{dict.footer.infoK}</p>
         <a href={href(lang, 'privacy')}>{dict.legal.privacyTab}</a>
+        <a href={href(lang, 'terms')}>{dict.legal.termsTab}</a>
         <a href={href(lang, 'accessibility')}>{dict.legal.a11yTab}</a>
         <a href={href(lang, 'studies')}>{dict.studies.crumb}</a>
         <a href={href(lang, 'areas')}>{dict.areas.crumb}</a>
       </nav>
     </div>
+    <nav class="footer__areas" aria-label={dict.a11y.areasNav}>
+      <span class="footer__k">{dict.areas.footerK}</span>
+      {LOCALITY_ROUTES.map((r) => (
+        <a href={href(lang, r)}>{dict.localities[r].shortName}</a>
+      ))}
+    </nav>
     <div class="footer__bottom">
       <p class="footer__disclaimer">{dict.footer.disclaimer}</p>
       <p class="footer__copy" dir="ltr">© {year} La Skin</p>

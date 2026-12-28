@@ -8,6 +8,6 @@ const { lang, placement, label, extra, class: cls = '' } = Astro.props;
 const message = extra ? `${WA_MESSAGE[lang]}${extra} ` : WA_MESSAGE[lang];
 const url = whatsappUrl(message);
 ---
-<a class={`btn btn--wa ${cls}`.trim()} href={url} target="_blank" rel="noopener" data-wa data-track="whatsapp_click" data-placement={placement}>
+<a class={`btn btn--wa ${cls}`.trim()} href={url} target="_blank" rel="noopener noreferrer" data-wa data-track="whatsapp_click" data-placement={placement}>
   <Icons name="wa" size={21} /><span>{label}</span>
 </a>

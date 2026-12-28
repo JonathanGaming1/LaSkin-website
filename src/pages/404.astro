@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { dictionaries, LANGS } from '../i18n';
 import { href, withBase } from '../lib/routes';
-const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
+const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 ---
 <!doctype html>
 <html lang="he" dir="rtl">
@@ -16,7 +16,8 @@ const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 's
     <meta name="theme-color" content="#4D473B" />
   </head>
   <body>
-    <main id="main" class="page">
+    <a class="skip" href="#main">{dictionaries.he.skip}</a>
+    <main id="main" tabindex="-1" class="page">
       <div class="page__inner page__inner--narrow container notfound">
         {LANGS.map((lang, i) => {
           const d = dictionaries[lang];
@@ -30,5 +31,8 @@ const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 's
         })}
       </div>
     </main>
+    <script>
+      import '../scripts/a11y-init';
+    </script>
   </body>
 </html>

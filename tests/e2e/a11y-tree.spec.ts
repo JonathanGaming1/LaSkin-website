@@ -13,7 +13,7 @@ test('landmarks and names on the Hebrew home page', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'בחירת שפה' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'עברית (HE)' })).toHaveAttribute('aria-current', 'true');
   await expect(page.getByRole('link', { name: 'English (EN)' })).toHaveAttribute('href', '/en/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('הסרת שיער בלייזר במכשיר המתקדם בעולם');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('הסרת שיער בלייזר בהר אדר · Soprano Titanium');
   await expect(page.getByRole('img', { name: 'דירוג 5 מתוך 5' })).toHaveCount(3);
   await expect(page.getByRole('region', { name: /הודעות שקיבלנו מלקוחות/ })).toBeAttached();
   await expect(page.getByRole('link', { name: 'פתיחת שיחת וואטסאפ עם La Skin' })).toBeAttached();
@@ -28,7 +28,17 @@ test('landmarks and names on the Hebrew home page', async ({ page }) => {
 });
 
 test('heading hierarchy has no skipped levels', async ({ page }) => {
-  for (const path of ['/he/', '/en/clinical-studies/', '/ar/areas/mevaseret-zion/', '/en/accessibility/']) {
+  for (const path of [
+    '/he/',
+    '/he/areas/',
+    '/en/clinical-studies/',
+    '/ar/areas/mevaseret-zion/',
+    '/he/areas/kiryat-anavim-abu-ghosh/',
+    '/en/areas/motza-beit-zayit/',
+    '/ar/areas/jerusalem-ramot-har-nof/',
+    '/en/accessibility/',
+    '/he/terms/',
+  ]) {
     await page.goto(path);
     const levels = await page.locator('h1, h2, h3, h4, h5, h6').evaluateAll((els) => els.map((e) => Number(e.tagName[1])));
     expect(levels[0]).toBe(1);
