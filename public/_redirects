@@ -3,13 +3,107 @@
 /            /he/          301
 /index.html  /he/          301
 
-# Legacy URLs from the previous site (surfaced by Why Won't AI / Web Archive audit)
-/kranot-2    /he/          301
-/kranot-2/   /he/          301
-/kranot-2/*  /he/          301
-/map         /he/#contact  301
-/map/        /he/#contact  301
-/map/*       /he/#contact  301
-/secrets     /he/          301
-/secrets/    /he/          301
-/secrets/*   /he/          301
+# Legacy WordPress URLs from the previous site (Wayback Machine CDX + Why Won't AI audit)
+# Default / Hebrew root paths
+/feed                /he/          301
+/feed/               /he/          301
+/feed/*              /he/          301
+/comments/feed       /he/          301
+/comments/feed/      /he/          301
+/comments/feed/*     /he/          301
+/kranot              /he/          301
+/kranot/             /he/          301
+/kranot/*            /he/          301
+/kranot-2            /he/          301
+/kranot-2/           /he/          301
+/kranot-2/*          /he/          301
+/map                 /he/#contact  301
+/map/                /he/#contact  301
+/map/*               /he/#contact  301
+/secrets             /he/          301
+/secrets/            /he/          301
+/secrets/*           /he/          301
+/author              /he/          301
+/author/             /he/          301
+/author/*            /he/          301
+/wp-json             /he/          301
+/wp-json/            /he/          301
+/wp-json/*           /he/          301
+
+# Hebrew prefixed legacy paths
+/he/feed             /he/          301
+/he/feed/            /he/          301
+/he/feed/*           /he/          301
+/he/comments/feed    /he/          301
+/he/comments/feed/   /he/          301
+/he/comments/feed/*  /he/          301
+/he/kranot           /he/          301
+/he/kranot/          /he/          301
+/he/kranot/*         /he/          301
+/he/kranot-2         /he/          301
+/he/kranot-2/        /he/          301
+/he/kranot-2/*       /he/          301
+/he/map              /he/#contact  301
+/he/map/             /he/#contact  301
+/he/map/*            /he/#contact  301
+/he/secrets          /he/          301
+/he/secrets/         /he/          301
+/he/secrets/*        /he/          301
+/he/author           /he/          301
+/he/author/          /he/          301
+/he/author/*         /he/          301
+/he/wp-json          /he/          301
+/he/wp-json/         /he/          301
+/he/wp-json/*        /he/          301
+
+# English prefixed legacy paths
+/en/feed             /en/          301
+/en/feed/            /en/          301
+/en/feed/*           /en/          301
+/en/comments/feed    /en/          301
+/en/comments/feed/   /en/          301
+/en/comments/feed/*  /en/          301
+/en/kranot           /en/          301
+/en/kranot/          /en/          301
+/en/kranot/*         /en/          301
+/en/kranot-2         /en/          301
+/en/kranot-2/        /en/          301
+/en/kranot-2/*       /en/          301
+/en/map              /en/#contact  301
+/en/map/             /en/#contact  301
+/en/map/*            /en/#contact  301
+/en/secrets          /en/          301
+/en/secrets/         /en/          301
+/en/secrets/*        /en/          301
+/en/author           /en/          301
+/en/author/          /en/          301
+/en/author/*         /en/          301
+/en/wp-json          /en/          301
+/en/wp-json/         /en/          301
+/en/wp-json/*        /en/          301
+
+# Arabic prefixed legacy paths
+/ar/feed             /ar/          301
+/ar/feed/            /ar/          301
+/ar/feed/*           /ar/          301
+/ar/comments/feed    /ar/          301
+/ar/comments/feed/   /ar/          301
+/ar/comments/feed/*  /ar/          301
+/ar/kranot           /ar/          301
+/ar/kranot/          /ar/          301
+/ar/kranot/*         /ar/          301
+/ar/kranot-2         /ar/          301
+/ar/kranot-2/        /ar/          301
+/ar/kranot-2/*       /ar/          301
+/ar/map              /ar/#contact  301
+/ar/map/             /ar/#contact  301
+/ar/map/*            /ar/#contact  301
+/ar/secrets          /ar/          301
+/ar/secrets/         /ar/          301
+/ar/secrets/*        /ar/          301
+/ar/author           /ar/          301
+/ar/author/          /ar/          301
+/ar/author/*         /ar/          301
+/ar/wp-json          /ar/          301
+/ar/wp-json/         /ar/          301
+/ar/wp-json/*        /ar/          301

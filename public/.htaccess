@@ -11,6 +11,11 @@ ErrorDocument 404 /404.html
   # Root -> Hebrew home (permanent)
   RewriteRule ^$ /he/ [L,R=301]
   RewriteRule ^index\.html$ /he/ [L,R=301]
+  # Legacy WordPress URLs -> language-matched permanent redirects
+  RewriteRule ^(?:he/)?(?:feed|comments/feed|kranot-2|kranot|secrets|author|wp-json)(?:/.*)?$ /he/ [L,R=301,NC]
+  RewriteRule ^(?:he/)?map(?:/.*)?$ /he/#contact [L,R=301,NE,NC]
+  RewriteRule ^(en|ar)/(?:feed|comments/feed|kranot-2|kranot|secrets|author|wp-json)(?:/.*)?$ /$1/ [L,R=301,NC]
+  RewriteRule ^(en|ar)/map(?:/.*)?$ /$1/#contact [L,R=301,NE,NC]
 </IfModule>
 
 <IfModule mod_headers.c>

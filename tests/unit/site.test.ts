@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { SITE, WA_MESSAGE, FORM_MESSAGE, whatsappUrl, googleMapsUrl } from '../../src/data/site';
 import { dictionaries, LANGS } from '../../src/i18n';
@@ -87,5 +89,65 @@ describe('content completeness', () => {
   it('every WhatsApp screenshot carries a transcript in all three languages', () => {
     expect(WA_SHOTS).toHaveLength(12);
     for (const s of WA_SHOTS) for (const lang of LANGS) expect(s.alt[lang].length).toBeGreaterThan(40);
+  });
+});
+
+describe('legacy 301 redirects', () => {
+  it('maps all historical WordPress URLs with 301 and zero redirect loops', () => {
+    const raw = readFileSync(resolve(process.cwd(), 'public/_redirects'), 'utf8');
+    const rules = raw
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => {
+        const [from, to, status] = line.split(/\s+/);
+        return { from, to, status };
+      });
+
+    const bySource = new Map(rules.map((r) => [r.from, r]));
+    const required: Array<[string, string]> = [
+      ['/feed', '/he/'],
+      ['/feed/', '/he/'],
+      ['/comments/feed/', '/he/'],
+      ['/kranot/', '/he/'],
+      ['/kranot-2/', '/he/'],
+      ['/map/', '/he/#contact'],
+      ['/secrets/', '/he/'],
+      ['/author/*', '/he/'],
+      ['/he/feed/', '/he/'],
+      ['/he/kranot-2/', '/he/'],
+      ['/he/map/', '/he/#contact'],
+      ['/en/feed/', '/en/'],
+      ['/en/comments/feed/', '/en/'],
+      ['/en/kranot-2/', '/en/'],
+      ['/en/map/', '/en/#contact'],
+      ['/en/secrets/', '/en/'],
+      ['/ar/feed', '/ar/'],
+      ['/ar/feed/', '/ar/'],
+      ['/ar/comments/feed/', '/ar/'],
+      ['/ar/kranot/', '/ar/'],
+      ['/ar/kranot-2', '/ar/'],
+      ['/ar/kranot-2/', '/ar/'],
+      ['/ar/map', '/ar/#contact'],
+      ['/ar/map/', '/ar/#contact'],
+      ['/ar/secrets/', '/ar/'],
+      ['/ar/wp-json/*', '/ar/'],
+    ];
+
+    for (const [from, to] of required) {
+      const rule = bySource.get(from);
+      expect(rule, `missing redirect rule for ${from}`).toBeDefined();
+      expect(rule?.to).toBe(to);
+      expect(rule?.status).toBe('301');
+    }
+
+    // No redirect loops and within Cloudflare Pages dynamic redirect limit (100)
+    const dynamicCount = rules.filter((r) => r.from.includes('*')).length;
+    expect(dynamicCount).toBeLessThanOrEqual(100);
+    for (const r of rules) {
+      const targetPath = r.to.split('#')[0];
+      expect(r.from, `self-redirect on ${r.from}`).not.toBe(targetPath);
+      expect(bySource.has(targetPath), `redirect chain/loop target ${targetPath}`).toBe(false);
+    }
   });
 });

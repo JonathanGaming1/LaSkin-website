@@ -101,7 +101,7 @@ export const en: Dict = {
   hero: {
     eyebrow: 'Aesthetic laser clinic in Har Adar · Near Mevaseret Zion & Jerusalem',
     title: 'Laser Hair Removal in Har Adar · Soprano Titanium',
-    claimLine: 'Comfortable, virtually pain-free sessions · noticeable change from the early treatments',
+    claimLine: 'Pain-free laser hair removal with ICE Plus cooling · noticeable change from the early treatments',
     body: 'La Skin — a quiet, private clinic at Mevo HaHoresh 10, Har Adar (minutes from Mevaseret Zion and Jerusalem), with private parking, a private entrance, and no overlapping appointments.',
     fine: 'Booking and pricing by WhatsApp only · Sun–Thu 08:30–18:00',
   },
@@ -129,7 +129,7 @@ export const en: Dict = {
     sub: 'Laser hair removal with Soprano Titanium SHR technology, 2026 model.',
     sub2: 'FDA-cleared and Ministry of Health approved, with efficacy and safety demonstrated in controlled clinical studies.',
     items: [
-      { t: 'Comfortable, virtually pain-free', b: 'SHR technology with continuous contact cooling keeps the skin calm throughout the session.' },
+      { t: 'Pain-free treatment', b: 'SHR technology with continuous ICE Plus contact cooling keeps the skin cool and comfortable throughout the session.' },
       { t: 'Individual settings', b: 'Energy level is tailored to skin tone, area, and actual skin response.' },
       { t: 'Dedicated aesthetic clinic', b: 'High standards and attentive care from certified, experienced practitioners.' },
       { t: 'Parking and private entrance', b: 'Arrive, park and walk straight in — no shared lobby.' },
@@ -139,7 +139,7 @@ export const en: Dict = {
   tech: {
     n: '03 — The technology',
     h: 'Soprano Titanium SHR · 2026 model',
-    painless: 'Comfortable, virtually pain-free treatment — continuous cooling keeps the skin calm throughout, and most clients describe only a gentle warmth.',
+    painless: 'Pain-free treatment — continuous ICE Plus contact cooling keeps the skin cool and comfortable throughout every pass.',
     p1: 'SHR (Super Hair Removal) heats the follicle gradually across multiple passes, with continuous contact cooling at the handpiece — a moving scan rather than a single powerful pulse.',
     studiesLink: 'Clinical studies and sources',
   },
@@ -165,7 +165,7 @@ export const en: Dict = {
     h: 'The 5 most common questions',
     items: [
       { q: 'How many sessions are needed?', a: 'It varies from person to person — it depends on the area, hair colour, skin type and hormonal factors. We estimate a reasonable range together at the first appointment and update it as we go.' },
-      { q: 'How does the treatment feel?', a: 'The technology includes continuous contact cooling and most clients describe only a gentle sensation of warmth. We can start at a low setting and build up comfortably.' },
+      { q: 'How does the treatment feel?', a: 'The system combines continuous ICE Plus contact cooling for a pain-free experience. Treatment sensation is individual and typically feels like gentle warmth only; we can always start at a low setting and build up comfortably.' },
       { q: 'How much does it cost?', a: 'There is no price list on the site. Pricing depends on the area and scope, and we give a personal quote on WhatsApp after a short conversation.' },
       { q: 'When are results visible?', a: 'Long-term hair reduction builds gradually over a series of sessions. Pace varies between individuals, and many clients notice a visible change from the early treatments.' },
       { q: 'Can I come with a tan?', a: 'We recommend avoiding significant sun exposure and artificial tanning in the days before treatment. With a fresh tan we assess suitability at the clinic before treating.' },
@@ -349,7 +349,7 @@ export const en: Dict = {
       { h: 'Your rights under Israeli law (Amendment 13)', p: 'Under the Israeli Protection of Privacy Law, 5741-1981 (as amended by Amendment 13), you have the right to review personal information held about you and request its correction or deletion. Because the website itself stores no personal data, requests regarding WhatsApp correspondence or clinic inquiry records are handled directly with clinic management at laskin.amc@gmail.com or 058-570-0051.' },
     ],
     terms: [
-      { h: 'General terms and informational content', p: 'Use of laskin.co.il is subject to these Terms of Use and our Privacy Policy. All content on this site — including descriptions of Soprano Titanium SHR technology, clinical studies, care guidelines, and FAQs — is general informational material only and does not constitute medical advice, diagnosis, or a guarantee of any specific outcome. Suitability, treatment plan, and expected progress are determined individually during an in-clinic consultation.' },
+      { h: 'General terms and informational content', p: 'Use of laskin.co.il is subject to these Terms of Use and our Privacy Policy. All content on this site — including descriptions of Soprano Titanium SHR technology, clinical studies, care guidelines, and FAQs — is general informational material only and does not constitute medical advice, diagnosis, or a guarantee of any specific outcome. Suitability, treatment plan, and expected progress are determined individually during an in-clinic consultation. Treatment sensation is individual and typically feels like gentle warmth only.' },
       { h: 'Booking and pricing', p: 'No online checkout or credit card processing takes place on this website. Quotes, consultations, and appointments are arranged individually with the clinic via WhatsApp or phone at 058-570-0051, subject to confirmation.' },
       { h: 'Cancellation and rescheduling policy', p: 'Cosmetic and aesthetic service agreements purchased at the clinic (including treatment packages) are subject to the Israeli Consumer Protection Law, 5741-1981, and the Consumer Protection (Cancellation of Transaction) Regulations, 5771-2010 — including the statutory right to cancel within 14 days from the transaction date or receipt of the written contract/disclosure document, whichever is later, whether or not the service has already begun, subject to the statutory cancellation fee (up to 5% of the transaction price or 100 NIS, whichever is lower). Separately from statutory transaction or package cancellation rights, advance-notice terms for rescheduling or canceling a single booked appointment are communicated when confirming the slot on WhatsApp. To submit a cancellation request, contact us via WhatsApp/phone at 058-570-0051 or email laskin.amc@gmail.com.' },
       { h: 'Intellectual property and governing law', p: 'All original text, clinic photographs, logo assets, and site design belong to La Skin (or are used under appropriate licence) and may not be copied or used commercially without written permission. These terms are governed exclusively by the laws of the State of Israel.' },
